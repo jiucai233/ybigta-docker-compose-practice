@@ -122,7 +122,7 @@ docker compose up -d db redis    # 의존성만 먼저
 |---|---|
 | `command not found: docker build -t ...` | PPT에서 복사한 공백 문제. 직접 타이핑하세요 |
 | `Cannot connect to the Docker daemon` | Docker Desktop이 꺼져 있습니다 |
-| `docker build` 시 `requires exactly 1 argument` | 맨 뒤의 **점(`.`)** 을 빠뜨렸습니다 |
+| `docker buildx build requires 1 argument` | 맨 뒤의 **점(`.`)** 을 빠뜨렸습니다 |
 | 포트를 바꾸고 싶을 때 | frontend와 backend를 **세트로**: `3001` ↔ `5001` |
 | 3000번 포트가 이미 사용 중 | `docker compose down` 후 다시 시도 |
 
