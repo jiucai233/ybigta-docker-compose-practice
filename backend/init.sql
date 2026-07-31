@@ -1,0 +1,11 @@
+
+CREATE TABLE IF NOT EXISTS game_history (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100),
+  department VARCHAR(100),
+  age INTEGER,
+  guess INTEGER,
+  result VARCHAR(20),
+  distance INTEGER,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
