@@ -99,6 +99,15 @@ docker rmi <IMAGE_ID>      # 이미지 삭제
 
 ## 5. Docker Compose
 
+> ⚠️ **먼저 3단계에서 띄운 컨테이너를 꺼주세요.** 포트 3000이 겹칩니다.
+> ```bash
+> docker ps                    # 뭐가 떠 있는지 확인
+> docker stop <fe_id> <be_id>
+> ```
+
+compose는 Dockerfile을 보고 이미지를 직접 만들기 때문에,
+1~3단계를 건너뛰고 **바로 이것만 실행해도 동작합니다.**
+
 ```bash
 docker compose up --build   # 최초 1회 (빌드 포함)
 docker compose up -d        # 이후 (백그라운드)
@@ -124,6 +133,7 @@ docker compose up -d db redis    # 의존성만 먼저
 | `Cannot connect to the Docker daemon` | Docker Desktop이 꺼져 있습니다 |
 | `docker buildx build requires 1 argument` | 맨 뒤의 **점(`.`)** 을 빠뜨렸습니다 |
 | 포트를 바꾸고 싶을 때 | frontend와 backend를 **세트로**: `3001` ↔ `5001` |
+| `Bind for 0.0.0.0:3000 failed: port is already allocated` | 3단계에서 띄운 컨테이너가 아직 살아있습니다. `docker ps` 로 확인 후 `docker stop <id>` |
 | 3000번 포트가 이미 사용 중 | `docker compose down` 후 다시 시도 |
 
 ---
